@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mobilyt – Move through your city, your way</title>
+<meta name="claude:search" content="Landing page for Mobilyt, an urban mobility brand for shared scooters, bikes, metro links and carpools. Has a route-map hero, interactive ride picker, a day timeline, comparison table and disclaimer. Bold cobalt blue and orange design, similar to a city transit app site.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f3f5fb;--ink:#0e1533;--muted:#555e7d;--blue:#2447f5;--orange:#ff6a3d;--panel:#ffffff;--line:#d5daea;--dark:#0e1533;--on-dark:#f3f5fb;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0f24;--ink:#eef1fb;--muted:#a3accb;--blue:#6f89ff;--panel:#131a3a;--line:#27305a;--dark:#050817;--on-dark:#eef1fb}}
+:root[data-theme="dark"]{--bg:#0a0f24;--ink:#eef1fb;--muted:#a3accb;--blue:#6f89ff;--panel:#131a3a;--line:#27305a;--dark:#050817;--on-dark:#eef1fb}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Avenir Next","Century Gothic","Segoe UI",Verdana,sans-serif;line-height:1.65;font-size:17px}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:2px solid var(--ink)}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:12px 0}
+.logo{font-weight:900;font-size:24px;letter-spacing:-.03em;text-decoration:none;display:flex;gap:8px;align-items:center}
+.menu{display:flex;gap:20px;font-weight:600;font-size:15px}
+.menu a{text-decoration:none}.menu a:hover{color:var(--orange)}
+.btn{display:inline-block;background:var(--orange);color:#14102a;font-weight:800;padding:13px 24px;border-radius:999px;text-decoration:none;border:0;font-size:16px;cursor:pointer;font-family:inherit}
+.btn.line{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.hero{padding:56px 0 40px}
+h1{font-size:clamp(44px,9vw,104px);line-height:.95;margin:0 0 22px;font-weight:900;letter-spacing:-.045em;max-width:12ch}
+.hero p{font-size:20px;color:var(--muted);max-width:46ch;margin:0 0 26px}
+.map{width:100%;height:auto;margin-top:34px;border:2px solid var(--ink);border-radius:24px;background:var(--panel)}
+h2{font-size:clamp(28px,4.6vw,46px);line-height:1.05;margin:0 0 14px;font-weight:900;letter-spacing:-.03em}
+section{padding:56px 0}
+.sub{color:var(--muted);max-width:56ch;margin:0 0 28px}
+.dark{background:var(--dark);color:var(--on-dark)}
+.dark .sub{color:#aab3d6}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tab{font-family:inherit;font-weight:800;font-size:15px;padding:10px 18px;border-radius:999px;border:2px solid #4a5590;background:transparent;color:var(--on-dark);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--orange);border-color:var(--orange);color:#14102a}
+.pane{display:none;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.pane.on{display:grid}
+.pane svg{width:100%;height:auto;background:#1a2350;border-radius:20px}
+.pane h3{font-size:28px;margin:0 0 8px}
+.pane ul{padding-left:20px;margin:12px 0 0;color:#c5cbe6}
+.time{border-left:4px solid var(--blue);margin-left:10px;padding-left:0}
+.t{display:grid;grid-template-columns:90px 1fr;gap:14px;padding:0 0 26px 20px;position:relative}
+.t::before{content:"";position:absolute;left:-12px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--orange);border:3px solid var(--bg)}
+.t b{font-size:20px;color:var(--blue)}
+.t h3{margin:0 0 4px;font-size:20px}.t p{margin:0;color:var(--muted)}
+.tw{overflow-x:auto;border:2px solid var(--ink);border-radius:18px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:16px}
+th,td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--blue);color:#fff;font-weight:800}
+tr:last-child td{border-bottom:0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:30px}
+.cols h3{margin:0 0 6px;font-size:20px}.cols p{margin:0;color:var(--muted)}
+.cities{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+.cities li{border:2px solid var(--ink);border-radius:999px;padding:8px 16px;font-weight:700;background:var(--panel)}
+.dis{border:2px dashed var(--orange);border-radius:18px;padding:24px;background:var(--panel);font-size:15px;color:var(--muted)}
+.dis h2{font-size:24px;color:var(--ink)}
+footer{border-top:2px solid var(--ink);padding:26px 0 40px;font-size:14px;color:var(--muted);text-align:center}
+@media (max-width:760px){.menu{display:none}.pane.on{grid-template-columns:1fr}.t{grid-template-columns:1fr;gap:2px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="8" cy="22" r="5" fill="#ff6a3d"/><circle cx="23" cy="8" r="5" fill="#2447f5"/><path d="M8 22C8 12 23 18 23 8" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Mobilyt</a>
+<nav class="menu" aria-label="Main"><a href="#rides">Rides</a><a href="#day">A day</a><a href="#compare">Compare</a><a href="#cities">Cities</a></nav>
+<a class="btn" href="#rides">Pick a ride</a>
+</div></header>
+
+<main id="top">
+<div class="wrap hero">
+<h1>Get across town without the stress.</h1>
+<p>Mobilyt links shared scooters, bikes, metro stations and carpools into one simple way to plan short trips. Choose a ride, see the route, and go.</p>
+<a class="btn" href="#rides">See how it works</a> <a class="btn line" href="#compare">Compare options</a>
+<svg class="map" viewBox="0 0 900 300" role="img" aria-label="Illustration of a city route map with three coloured transit lines and stops">
+<g stroke="var(--line)" stroke-width="1"><path d="M0 60H900M0 130H900M0 200H900M0 270H900M120 0V300M300 0V300M480 0V300M660 0V300M820 0V300"/></g>
+<rect x="320" y="150" width="110" height="80" rx="10" fill="#2447f5" opacity=".12"/>
+<rect x="60" y="30" width="90" height="60" rx="10" fill="#ff6a3d" opacity=".15"/>
+<path d="M40 240C200 240 220 130 380 130S600 70 860 70" stroke="#2447f5" stroke-width="10" fill="none" stroke-linecap="round"/>
+<path d="M40 60C180 60 260 190 440 190S720 250 860 230" stroke="#ff6a3d" stroke-width="10" fill="none" stroke-linecap="round"/>
+<path d="M300 20V280" stroke="#14b88a" stroke-width="10" stroke-linecap="round"/>
+<g fill="#fff" stroke="#0e1533" stroke-width="4"><circle cx="40" cy="240" r="9"/><circle cx="380" cy="130" r="9"/><circle cx="860" cy="70" r="9"/><circle cx="440" cy="190" r="9"/><circle cx="300" cy="157" r="9"/><circle cx="860" cy="230" r="9"/><circle cx="40" cy="60" r="9"/></g>
+<g font-family="Verdana,sans-serif" font-size="14" font-weight="700" fill="var(--ink)"><text x="56" y="268">Home</text><text x="392" y="118">Market St.</text><text x="770" y="54">Tech Park</text><text x="452" y="216">Riverside</text></g>
+</svg>
+</div>
+
+<section class="dark" id="rides"><div class="wrap">
+<h2>Pick the ride that fits the trip.</h2>
+<p class="sub">Select a ride type to see what it is best for.</p>
+<div class="tabs" role="tablist" aria-label="Ride types">
+<button class="tab" role="tab" aria-selected="true" data-p="0">E-scooter</button>
+<button class="tab" role="tab" aria-selected="false" data-p="1">City bike</button>
+<button class="tab" role="tab" aria-selected="false" data-p="2">Metro link</button>
+<button class="tab" role="tab" aria-selected="false" data-p="3">Carpool</button>
+</div>
+<div class="pane on"><svg viewBox="0 0 400 260" role="img" aria-label="E-scooter illustration"><circle cx="90" cy="200" r="26" fill="none" stroke="#ff6a3d" stroke-width="8"/><circle cx="310" cy="200" r="26" fill="none" stroke="#ff6a3d" stroke-width="8"/><path d="M90 200H280L300 70H260" stroke="#f3f5fb" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="130" y="178" width="130" height="14" rx="7" fill="#2447f5"/></svg>
+<div><h3>E-scooter</h3><p>Quick and light for trips of 1 to 5 km, such as station to office.</p><ul><li>Easy to pick up and drop at marked bays</li><li>Helmet recommended</li><li>Best on smooth city roads</li></ul></div></div>
+<div class="pane"><svg viewBox="0 0 400 260" role="img" aria-label="Bike illustration"><circle cx="100" cy="190" r="48" fill="none" stroke="#2447f5" stroke-width="8"/><circle cx="300" cy="190" r="48" fill="none" stroke="#2447f5" stroke-width="8"/><path d="M100 190L170 100H250L300 190M170 100L200 190H100M250 100L230 70H200" stroke="#f3f5fb" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div><h3>City bike</h3><p>Steady and healthy for daily commutes and relaxed rides.</p><ul><li>Adjustable seat and basket</li><li>Works well for 2 to 8 km</li><li>Zero fuel and quiet</li></ul></div></div>
+<div class="pane"><svg viewBox="0 0 400 260" role="img" aria-label="Metro train illustration"><rect x="40" y="70" width="320" height="110" rx="30" fill="#14b88a"/><g fill="#0e1533"><rect x="64" y="94" width="60" height="44" rx="8"/><rect x="140" y="94" width="60" height="44" rx="8"/><rect x="216" y="94" width="60" height="44" rx="8"/><rect x="292" y="94" width="44" height="44" rx="8"/></g><path d="M20 210H380" stroke="#f3f5fb" stroke-width="8" stroke-linecap="round"/></svg>
+<div><h3>Metro link</h3><p>Reliable for long, busy routes. Mobilyt shows the best station to start and finish.</p><ul><li>Plan first-mile and last-mile rides</li><li>Avoids traffic delays</li><li>Good for 8 km and above</li></ul></div></div>
+<div class="pane"><svg viewBox="0 0 400 260" role="img" aria-label="Carpool car illustration"><path d="M50 170L90 100H280L340 130V170Z" fill="#ff6a3d"/><path d="M110 110H180V140H92ZM195 110H265V140H195Z" fill="#0e1533"/><circle cx="120" cy="175" r="24" fill="#f3f5fb" stroke="#0e1533" stroke-width="8"/><circle cx="280" cy="175" r="24" fill="#f3f5fb" stroke="#0e1533" stroke-width="8"/></svg>
+<div><h3>Carpool</h3><p>Share a ride with verified neighbours or colleagues who travel the same way.</p><ul><li>Split the cost and fuel</li><li>Fewer cars on the road</li><li>Great for late or heavy-bag trips</li></ul></div></div>
+</div></section>
+
+<section id="day"><div class="wrap">
+<h2>One ordinary day, planned.</h2>
+<p class="sub">A sample day showing how different rides can connect.</p>
+<div class="time">
+<div class="t"><b>8:10</b><div><h3>Scooter to the metro</h3><p>A 6-minute ride from home to the nearest station.</p></div></div>
+<div class="t"><b>8:20</b><div><h3>Metro across the city</h3><p>Ride the train while the app tracks your next connection.</p></div></div>
+<div class="t"><b>9:00</b><div><h3>Bike to the office</h3><p>Pick up a city bike right outside the station exit.</p></div></div>
+<div class="t"><b>18:30</b><div><h3>Carpool back home</h3><p>Share the evening ride with a colleague on the same route.</p></div></div>
+</div>
+</div></section>
+
+<section id="compare" style="border-top:2px solid var(--ink)"><div class="wrap">
+<h2>Compare at a glance.</h2>
+<p class="sub">Sample figures to show how options differ. Real values vary by city and time.</p>
+<div class="tw"><table>
+<thead><tr><th>Ride</th><th>Best distance</th><th>Typical cost</th><th>Comfort</th><th>Eco rating</th></tr></thead>
+<tbody>
+<tr><td>E-scooter</td><td>1–5 km</td><td>Low</td><td>Medium</td><td>Good</td></tr>
+<tr><td>City bike</td><td>2–8 km</td><td>Very low</td><td>Medium</td><td>Excellent</td></tr>
+<tr><td>Metro link</td><td>8 km+</td><td>Low</td><td>High</td><td>Excellent</td></tr>
+<tr><td>Carpool</td><td>5 km+</td><td>Shared</td><td>High</td><td>Good</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section style="border-top:2px solid var(--ink)"><div class="wrap">
+<h2>Built around safe, calm travel.</h2><p class="sub">Simple principles guide how Mobilyt works.</p>
+<div class="cols">
+<div><h3>Safety first</h3><p>Helmet reminders, speed-aware zones and tips on riding with traffic.</p></div>
+<div><h3>Clear pricing</h3><p>You see the cost before you start a trip, with no hidden steps.</p></div>
+<div><h3>Respect for privacy</h3><p>We ask only for the information needed to run a trip, and explain why.</p></div>
+<div><h3>Cleaner streets</h3><p>Designated parking bays keep pavements free and walkways open.</p></div>
+</div>
+</div></section>
+
+<section id="cities" style="border-top:2px solid var(--ink)"><div class="wrap">
+<h2>Where Mobilyt is heading.</h2><p class="sub">Example cities for our planned rollout. Availability will be confirmed on launch.</p>
+<ul class="cities"><li>Lucknow</li><li>Pune</li><li>Jaipur</li><li>Kochi</li><li>Indore</li><li>Bhubaneswar</li></ul>
+</div></section>
+
+<section><div class="wrap"><div class="dis">
+<h2>Disclaimer</h2>
+<p>This page is for general information and concept demonstration only. Mobilyt services, cities, prices, distances and comparison figures shown here are illustrative and may not reflect real offers. Illustrations are simplified drawings. Always follow local traffic laws, wear a helmet where advised, and ride or travel responsibly. Mobilyt is not affiliated with any transport authority or other brand named here, and nothing on this page is legal, safety or travel advice.</p>
+</div></div></section>
+</main>
+<footer><div class="wrap">© 2026 Mobilyt. Move through your city, your way.</div></footer>
+
+<script>
+(function(){
+var tabs=document.querySelectorAll('.tab'),panes=document.querySelectorAll('.pane');
+tabs.forEach(function(t){t.addEventListener('click',function(){
+var i=+t.getAttribute('data-p');
+tabs.forEach(function(x,j){x.setAttribute('aria-selected',j===i?'true':'false')});
+panes.forEach(function(p,j){p.classList.toggle('on',j===i)});
+});});
+})();
+</script>
+</body>
+</html>
